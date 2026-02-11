@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///Users/mikireynolds/Downloads/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pro Rata Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link href="./Pro Rata Calculator_files/css2" rel="stylesheet">
+  <style>
+    :root { --mono: 'JetBrains Mono', monospace; --sans: 'DM Sans', sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d0d0d; color: #e8e8e8; font-family: var(--sans); min-height: 100vh; display: flex; justify-content: center; padding: 40px 16px; }
+    .wrap { width: 100%; max-width: 680px; }
+
+    /* Header */
+    .eyebrow { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #4a9eff; font-family: var(--mono); font-weight: 600; margin-bottom: 8px; }
+    h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .subtitle { color: #555; font-size: 13px; margin-top: 8px; line-height: 1.5; }
+
+    /* Card */
+    .card { background: #111; border-radius: 12px; padding: 24px; margin-bottom: 24px; border: 1px solid #1a1a1a; }
+
+    /* Input grid */
+    .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+    @media (max-width: 500px) { .input-grid { grid-template-columns: 1fr; } }
+
+    /* Fields */
+    .field { margin-bottom: 18px; }
+    .field-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 4px; font-family: var(--mono); }
+    .field-sub { font-size: 11px; color: #555; margin-bottom: 6px; }
+    .input-wrap { display: flex; align-items: center; background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 0 14px; transition: border-color 0.2s; }
+    .input-wrap:focus-within { border-color: #4a9eff; }
+    .input-wrap .affix { color: #555; font-size: 14px; font-family: var(--mono); }
+    .input-wrap input { background: transparent; border: none; outline: none; color: #e8e8e8; font-size: 17px; font-family: var(--mono); font-weight: 500; padding: 11px 6px; width: 100%; }
+
+    /* Pre-money bar */
+    .premoney { display: flex; justify-content: space-between; padding: 10px 14px; background: #0d0d0d; border-radius: 8px; margin-top: 4px; }
+    .premoney span:first-child { font-size: 11px; color: #555; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    .premoney span:last-child { font-size: 13px; color: #888; font-family: var(--mono); font-weight: 600; }
+
+    /* Dilution bar */
+    .dilution-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; }
+    .dilution-label { font-size: 11px; color: #555; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+    .dilution-sub { font-size: 12px; color: #666; margin-top: 2px; }
+    .dilution-val { font-size: 18px; font-weight: 700; color: #ef4444; font-family: var(--mono); }
+    .dilution-delta { font-size: 10px; color: #555; font-family: var(--mono); margin-top: 2px; }
+
+    /* Scenario cards */
+    .scenarios { display: flex; gap: 16px; flex-wrap: wrap; }
+    .scenario { background: #111; border-radius: 12px; padding: 24px; flex: 1; min-width: 220; }
+    .scenario-title { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-family: var(--mono); font-weight: 700; margin-bottom: 6px; }
+    .scenario-tagline { font-size: 12px; color: #666; margin-bottom: 20px; line-height: 1.4; }
+    .scenario-big-label { font-size: 11px; color: #555; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .scenario-big-val { font-size: 26px; font-weight: 700; color: #e8e8e8; font-family: var(--mono); margin-bottom: 20px; }
+    .scenario-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-top: 1px solid #1a1a1a; }
+    .scenario-row-label { font-size: 12px; color: #777; }
+    .scenario-row-val { font-size: 14px; font-weight: 600; font-family: var(--mono); color: #ccc; }
+
+    /* Pill */
+    .pill { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; font-family: var(--mono); margin-top: 14px; }
+    .pill-up { background: rgba(34,197,94,0.08); color: #22c55e; border: 1px solid rgba(34,197,94,0.15); }
+    .pill-down { background: rgba(239,68,68,0.08); color: #ef4444; border: 1px solid rgba(239,68,68,0.15); }
+
+    /* Premium */
+    .premium-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #666; font-family: var(--mono); font-weight: 600; margin-bottom: 12px; }
+    .premium-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .premium-row + .premium-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #1a1a1a; }
+    .premium-row span:first-child { font-size: 12px; color: #777; }
+
+    .hidden { display: none; }
+    .text-center { text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="margin-bottom:36px">
+      <div class="eyebrow">Venture Math</div>
+      <h1>Pro Rata Calculator</h1>
+      <p class="subtitle">How much to invest to maintain your stake — or size up.</p>
+    </div>
+
+    <!-- Inputs -->
+    <div class="card">
+      <div class="input-grid">
+        <div class="field">
+          <label class="field-label">Current Ownership</label>
+          <div class="field-sub">Your stake from the prior round</div>
+          <div class="input-wrap">
+            <input id="ownership" type="text" value="8">
+            <span class="affix">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Super Pro Rata Target</label>
+          <div class="field-sub">Target ownership to size up to</div>
+          <div class="input-wrap">
+            <input id="target" type="text" value="10">
+            <span class="affix">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">New Round Size</label>
+          <div class="field-sub">Total capital being raised</div>
+          <div class="input-wrap">
+            <span class="affix">$</span>
+            <input id="round" type="text" value="10,000,000">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Post-Money Valuation</label>
+          <div class="field-sub">Valuation after round closes</div>
+          <div class="input-wrap">
+            <span class="affix">$</span>
+            <input id="postmoney" type="text" value="50,000,000">
+          </div>
+        </div>
+      </div>
+      <div id="premoney-bar" class="premoney">
+        <span>Pre-Money</span>
+        <span id="premoney-val">$40,000,000</span>
+      </div>
+    </div>
+
+    <!-- Dilution -->
+    <div id="dilution-card" class="card">
+      <div class="dilution-bar">
+        <div>
+          <div class="dilution-label">If You Don't Invest</div>
+          <div class="dilution-sub">Pure dilution — you sit this one out</div>
+        </div>
+        <div style="text-align:right">
+          <div class="dilution-val" id="dilution-pct">6.40%</div>
+          <div class="dilution-delta" id="dilution-delta">▼ 1.60% dilution</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenarios -->
+    <div id="scenarios" class="scenarios">
+      <!-- Pro Rata -->
+      <div class="scenario" style="border:1px solid rgba(74,158,255,0.13)">
+        <div class="scenario-title" style="color:#4a9eff">Pro Rata</div>
+        <div class="scenario-tagline">Maintain your current ownership through the new round</div>
+        <div class="scenario-big-label">Follow-On Investment</div>
+        <div class="scenario-big-val" id="pr-check">$800,000</div>
+        <div class="scenario-row">
+          <span class="scenario-row-label">Resulting Ownership</span>
+          <span class="scenario-row-val" id="pr-own" style="color:#4a9eff">8.00%</span>
+        </div>
+        <div class="scenario-row">
+          <span class="scenario-row-label">% of Round</span>
+          <span class="scenario-row-val" id="pr-pct-round">8.00%</span>
+        </div>
+        <div class="text-center"><span class="pill pill-up" id="pr-pill">▲ 0.00% from 8.00%</span></div>
+      </div>
+
+      <!-- Super Pro Rata -->
+      <div class="scenario" style="border:1px solid rgba(168,85,247,0.13)">
+        <div class="scenario-title" style="color:#a855f7">Super Pro Rata</div>
+        <div class="scenario-tagline" id="spr-tagline">Size up to 10.00% ownership</div>
+        <div class="scenario-big-label">Follow-On Investment</div>
+        <div class="scenario-big-val" id="spr-check">$1,800,000</div>
+        <div class="scenario-row">
+          <span class="scenario-row-label">Resulting Ownership</span>
+          <span class="scenario-row-val" id="spr-own" style="color:#a855f7">10.00%</span>
+        </div>
+        <div class="scenario-row">
+          <span class="scenario-row-label">% of Round</span>
+          <span class="scenario-row-val" id="spr-pct-round">18.00%</span>
+        </div>
+        <div class="scenario-row">
+          <span class="scenario-row-label">Above Pro Rata</span>
+          <span class="scenario-row-val" id="spr-above">$1,000,000</span>
+        </div>
+        <div id="spr-warning" class="scenario-row hidden">
+          <span class="scenario-row-label">⚠ Exceeds Round</span>
+          <span class="scenario-row-val" style="color:#f59e0b">Yes</span>
+        </div>
+        <div class="text-center"><span class="pill pill-up" id="spr-pill">▲ 2.00% from 8.00%</span></div>
+      </div>
+    </div>
+
+    <!-- Premium -->
+    <div id="premium-card" class="card" style="margin-top:20px">
+      <div class="premium-label">Super Pro Rata Premium</div>
+      <div class="premium-row">
+        <span id="premium-desc">Additional capital beyond pro rata to reach 10.00%</span>
+        <span id="premium-val" style="font-size:18px;font-weight:700;color:#a855f7;font-family:var(--mono)">$1,000,000</span>
+      </div>
+      <div class="premium-row">
+        <span>Ownership gain vs. pro rata</span>
+        <span id="premium-gain" style="font-size:14px;font-weight:600;color:#a855f7;font-family:var(--mono)">+2.00%</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const fmt$ = (v) => {
+      if (!v && v !== 0) return "—";
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(v);
+    };
+    const fmtPct = (v, d = 2) => (v === null || v === undefined || isNaN(v)) ? "—" : v.toFixed(d) + "%";
+    const strip = (s) => s ? s.replace(/[^0-9.]/g, "") : "";
+    const fmtNum = (s) => {
+      const n = parseFloat(strip(s));
+      return isNaN(n) ? "" : n.toLocaleString("en-US");
+    };
+
+    function calc() {
+      const own = parseFloat(strip($("ownership").value)) || 0;
+      const target = parseFloat(strip($("target").value)) || 0;
+      const round = parseFloat(strip($("round").value)) || 0;
+      const pmv = parseFloat(strip($("postmoney").value)) || 0;
+      const preMoney = pmv - round;
+      const ok = own > 0 && round > 0 && pmv > 0 && preMoney > 0;
+
+      // Toggle visibility
+      ["premoney-bar", "dilution-card", "scenarios", "premium-card"].forEach((id) => {
+        $(id).classList.toggle("hidden", !ok);
+      });
+      if (!ok) return;
+
+      // Pre-money
+      $("premoney-val").textContent = fmt$(preMoney);
+
+      // Dilution
+      const diluted = ((own / 100) * preMoney / pmv) * 100;
+      $("dilution-pct").textContent = fmtPct(diluted);
+      $("dilution-delta").textContent = "▼ " + fmtPct(own - diluted) + " dilution";
+
+      // Pro Rata
+      const prCheck = (own / 100) * round;
+      const prOwn = (((own / 100) * preMoney + prCheck) / pmv) * 100;
+      $("pr-check").textContent = fmt$(prCheck);
+      $("pr-own").textContent = fmtPct(prOwn);
+      $("pr-pct-round").textContent = fmtPct(round > 0 ? (prCheck / round) * 100 : 0);
+      const prUp = prOwn >= own;
+      $("pr-pill").className = "pill " + (prUp ? "pill-up" : "pill-down");
+      $("pr-pill").textContent = (prUp ? "▲ " : "▼ ") + fmtPct(Math.abs(prOwn - own)) + " from " + fmtPct(own);
+
+      // Super Pro Rata
+      const sprCheck = Math.max(0, (target / 100) * pmv - (own / 100) * preMoney);
+      $("spr-tagline").textContent = "Size up to " + fmtPct(target) + " ownership";
+      $("spr-check").textContent = fmt$(sprCheck);
+      $("spr-own").textContent = fmtPct(target);
+      $("spr-pct-round").textContent = fmtPct(round > 0 ? (sprCheck / round) * 100 : 0);
+      $("spr-above").textContent = fmt$(Math.max(0, sprCheck - prCheck));
+      $("spr-warning").classList.toggle("hidden", sprCheck <= round);
+      const sprUp = target >= own;
+      $("spr-pill").className = "pill " + (sprUp ? "pill-up" : "pill-down");
+      $("spr-pill").textContent = (sprUp ? "▲ " : "▼ ") + fmtPct(Math.abs(target - own)) + " from " + fmtPct(own);
+
+      // Premium
+      $("premium-desc").textContent = "Additional capital beyond pro rata to reach " + fmtPct(target);
+      $("premium-val").textContent = fmt$(Math.max(0, sprCheck - prCheck));
+      $("premium-gain").textContent = "+" + fmtPct(target - prOwn);
+    }
+
+    // Format currency inputs on blur
+    ["round", "postmoney"].forEach((id) => {
+      $(id).addEventListener("blur", function () {
+        this.value = fmtNum(this.value);
+      });
+    });
+
+    // Recalc on any input
+    document.querySelectorAll("input").forEach((el) => {
+      el.addEventListener("input", calc);
+    });
+
+    // Initial calc
+    calc();
+  </script>
+
+
+</body></html>
